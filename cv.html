@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== PAGE SETTINGS ===== -->
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on phones (needed for responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Harry's CV: education, experience, and skills.">
+  <title>cv | harry</title>
+
+  <!-- Tab icon (favicon) -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Shared stylesheet and script (the same two lines go on every page) -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Keyboard users can jump straight past the navigation -->
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- ===== HEADER: name, dark mode button, and tab navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="site-name" href="index.html">harry</a>
+      <!-- Dark mode button (script.js makes it work) -->
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">dark mode</button>
+    </div>
+
+    <nav class="tab-nav" aria-label="Main navigation">
+      <ul class="tab-list">
+        <!-- aria-current="page" marks the page you are on; its tab is filled green -->
+        <li><a href="index.html">about</a></li>
+        <li><a href="cv.html" aria-current="page">cv</a></li>
+        <li><a href="research.html">research</a></li>
+        <li><a href="talks.html">talks</a></li>
+        <li><a href="teaching.html">teaching</a></li>
+        <li><a href="misc.html">misc</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT: one sheet of paper ===== -->
+  <main id="main" class="sheet">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+      <h1>cv</h1>
+      <p class="lead">My education, experience, and skills on one page. Read it below or download the PDF.</p>
+      <div class="button-group">
+        <a class="btn btn-solid" href="files/cv.pdf" download>download pdf</a>
+        <a class="btn btn-outline" href="files/cv.pdf" target="_blank" rel="noopener">open in a new tab</a>
+      </div>
+    </div>
+
+    <!-- ===== CV VIEWER =====
+         To add your CV: save it as cv.pdf inside the files folder (files/cv.pdf).
+         To update it later, replace that file with the new version (same name) and change the date below. -->
+    <section class="sheet-section" aria-labelledby="viewer-heading">
+      <h2 id="viewer-heading">my cv</h2>
+
+      <div class="pdf-frame">
+        <object class="pdf-viewer" data="files/cv.pdf" type="application/pdf" aria-label="Harry's CV (PDF)">
+          <!-- Shown only if the browser can't display a PDF on the page (common on phones) -->
+          <p class="pdf-fallback">Your browser can't show the PDF here. <a href="files/cv.pdf">Open my CV</a> instead.</p>
+        </object>
+      </div>
+
+      <!-- ===== FOOTNOTE: last revised date (update both the datetime and the words) ===== -->
+      <p class="footnote">last revised: <time datetime="2026-12-23">December 23, 2026</time></p>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <!-- script.js fills in the current year -->
+    <p>&copy; <span class="current-year">2026</span> harry · built with help from <a href="https://claude.ai">Claude</a> (Claude Opus 5.5 by Anthropic)</p>
+    <ul class="footer-links">
+      <li><a href="mailto:pha.forwork@gmail.com">email</a></li>
+      <li><a href="https://www.linkedin.com/in/hahoangphuc">linkedin</a></li>
+      <li><a href="https://github.com/phuchahoang">github</a></li>
+      
+    </ul>
+  </footer>
+
+</body>
+</html>

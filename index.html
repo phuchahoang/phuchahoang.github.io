@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== PAGE SETTINGS ===== -->
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on phones (needed for responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Harry's personal website: applied mathematics and computer science student at the University of Wisconsin-Stout.">
+  <title>about | harry</title>
+
+  <!-- Tab icon (favicon) -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Shared stylesheet and script (the same two lines go on every page) -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Keyboard users can jump straight past the navigation -->
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- ===== HEADER: name, dark mode button, and tab navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="site-name" href="index.html">harry</a>
+      <!-- Dark mode button (script.js makes it work) -->
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">dark mode</button>
+    </div>
+
+    <nav class="tab-nav" aria-label="Main navigation">
+      <ul class="tab-list">
+        <!-- aria-current="page" marks the page you are on; its tab is filled green -->
+        <li><a href="index.html" aria-current="page">about</a></li>
+        <li><a href="cv.html">cv</a></li>
+        <li><a href="research.html">research</a></li>
+        <li><a href="talks.html">talks</a></li>
+        <li><a href="teaching.html">teaching</a></li>
+        <li><a href="misc.html">misc</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT: one sheet of paper ===== -->
+  <main id="main" class="sheet">
+
+    <!-- ===== INTRO: photo (labeled like a figure) + text ===== -->
+    <section class="intro" aria-labelledby="intro-heading">
+      <figure class="profile">
+        <img class="profile-photo" src="images/harry2.jpeg" alt="a random photo in Charlotte, NC">
+      </figure>
+
+      <div class="intro-text">
+        <!-- ===== p class="label">applied mathematics · computer science</p ===== -->
+        <h1 id="intro-heading">xin chào, i'm harry.</h1>
+
+        <p class="lead">I'm an undergraduate student at the University of Wisconsin-Stout studying Applied Mathematics and Computer Science.</p>
+
+        <p>My Vietnamese name is pronounce "hwang-fook-ha"</p>
+
+        <p>My personal journey to mathematics has been amazing in its own way. i would love to share it with you, so feel free to connect with me :D</p>
+
+        <div class="button-group">
+          <a class="btn btn-solid" href="cv.html">view my cv</a>
+          <a class="btn btn-outline" href="#contact">contact me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE: three linked cards ===== -->
+    <section class="sheet-section" aria-labelledby="explore-heading">
+      <h2 id="explore-heading">explore</h2>
+      <ul class="card-grid">
+        <li>
+          <a class="link-card" href="research.html">
+            <span class="link-card-title">research</span>
+            <span class="link-card-text">interests and projects</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="talks.html">
+            <span class="link-card-title">talks</span>
+            <span class="link-card-text">presentations and posters</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="teaching.html">
+            <span class="link-card-title">teaching</span>
+            <span class="link-card-text">i love talking with students!</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== CONTACT =====
+         Replace you@example.com, your-handle, and your-username with your real details.
+         Tip: in VS Code, Ctrl+Shift+H replaces them in every file at once (they're in the footer too). -->
+    <section class="sheet-section" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">contact</h2>
+      <dl class="contact-list">
+        <div>
+          <dt>email</dt>
+          <dd>
+            <a href="mailto:you@example.com">you@example.com</a>
+            <!-- Copies your email when clicked (see js/script.js). Keep data-email the same as your email. -->
+            <button type="button" class="btn btn-small" id="copy-email" data-email="you@example.com">copy</button>
+          </dd>
+        </div>
+        <div>
+          <dt>linkedin</dt>
+          <dd><a href="https://www.linkedin.com/in/hahoangphuc">linkedin.com/in/hahoangphuc</a></dd>
+        </div>
+        <div>
+          <dt>github</dt>
+          <dd><a href="https://github.com/phuchahoang">github.com/phuchahoang</a></dd>
+        </div>
+      </dl>
+      <!-- script.js shows "copied" here; aria-live lets screen readers hear it -->
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <!-- script.js fills in the current year -->
+    <p>&copy; <span class="current-year">2026</span> harry · built with help from <a href="https://claude.ai">Claude</a> (Claude Opus 5.5 by Anthropic)</p>
+    <ul class="footer-links">
+      <li><a href="mailto:pha.forwork@gmail.com">email</a></li>
+      <li><a href="https://www.linkedin.com/in/hahoangphuc">linkedin</a></li>
+      <li><a href="https://github.com/phuchahoang">github</a></li>
+      
+    </ul>
+  </footer>
+
+</body>
+</html>

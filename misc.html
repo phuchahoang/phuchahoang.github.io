@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== PAGE SETTINGS ===== -->
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on phones (needed for responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projects, interests, and other things about Harry.">
+  <title>misc | harry</title>
+
+  <!-- Tab icon (favicon) -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Shared stylesheet and script (the same two lines go on every page) -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<!-- ===== PHOTOS SWITCH =====
+     data-photos="show"  -> every photo on this page is visible
+     data-photos="hide"  -> every photo on this page is hidden (the code stays, so you can switch back)
+     To hide just ONE photo, add the word hidden to its figure: <figure class="item-photo" hidden> -->
+<body data-photos="show">
+
+  <!-- Keyboard users can jump straight past the navigation -->
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- ===== HEADER: name, dark mode button, and tab navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="site-name" href="index.html">harry</a>
+      <!-- Dark mode button (script.js makes it work) -->
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">dark mode</button>
+    </div>
+
+    <nav class="tab-nav" aria-label="Main navigation">
+      <ul class="tab-list">
+        <!-- aria-current="page" marks the page you are on; its tab is filled green -->
+        <li><a href="index.html">about</a></li>
+        <li><a href="cv.html">cv</a></li>
+        <li><a href="research.html">research</a></li>
+        <li><a href="talks.html">talks</a></li>
+        <li><a href="teaching.html">teaching</a></li>
+        <li><a href="misc.html" aria-current="page">misc</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT: one sheet of paper ===== -->
+  <main id="main" class="sheet">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+      <h1>misc</h1>
+      <p class="lead">Projects, interests, and other things that don't fit anywhere else.</p>
+    </div>
+
+    <!-- ===== PROJECTS (newest at the TOP) ===== -->
+    <section class="sheet-section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">projects</h2>
+      <ol class="numbered-list" reversed>
+        <li>
+          <span class="item-title">CS Career Path Advisor</span>, an AI career-path advisor chatbot built with JotForm, CS 235 Project 2, University of Wisconsin-Stout, Fall 2026.
+
+          <!-- OPTIONAL PHOTO for this item: delete the two comment lines (this one and the last one) to show it.
+          <figure class="item-photo">
+            <img src="images/misc-1.jpg" alt="[Describe the photo]">
+            <figcaption>[Optional caption]</figcaption>
+          </figure>
+          end of optional photo -->
+        </li>
+        <li><span class="item-title">Mindful Path Counseling</span>, a fictional counseling website built with HTML, CSS, and JavaScript, CS 235 Project 1, University of Wisconsin-Stout, Fall 2026. <a href="https://your-username.github.io/my-counseling-site/">[link]</a></li>
+      </ol>
+    </section>
+
+    <!-- ===== OUTSIDE OF SCHOOL (newest at the TOP) ===== -->
+    <section class="sheet-section" aria-labelledby="outside-heading">
+      <h2 id="outside-heading">outside of school</h2>
+      <ol class="numbered-list" reversed>
+        <li>[Something you enjoy, a hobby, or a fun fact]</li>
+        <li>[Something you enjoy, a hobby, or a fun fact]</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <!-- script.js fills in the current year -->
+    <p>&copy; <span class="current-year">2026</span> harry · built with help from <a href="https://claude.ai">Claude</a> (Claude Opus 5.5 by Anthropic)</p>
+    <ul class="footer-links">
+      <li><a href="mailto:pha.forwork@gmail.com">email</a></li>
+      <li><a href="https://www.linkedin.com/in/hahoangphuc">linkedin</a></li>
+      <li><a href="https://github.com/phuchahoang">github</a></li>
+      
+    </ul>
+  </footer>
+
+</body>
+</html>

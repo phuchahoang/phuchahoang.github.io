@@ -208,16 +208,23 @@ button {
   text-decoration: none;
 }
 
-/* Dark mode button: square outline; filled when dark mode is on */
+/* Dark mode button: a square icon button (moon in light mode, sun in dark mode).
+   margin-left: auto keeps it on the right even if you remove the name. */
 .theme-toggle {
-  padding: 0.45rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  padding: 0;
   border: var(--border);
   background: var(--sheet);
   color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .theme-toggle:hover,

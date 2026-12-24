@@ -36,6 +36,12 @@ function setDarkMode(isDark) {
   if (themeToggle) {
     // aria-pressed tells screen readers (and style.css) whether dark mode is on
     themeToggle.setAttribute('aria-pressed', String(isDark));
+
+    // Swap the icon: a moon in light mode (click for dark), a sun in dark mode (click for light)
+    const icon = themeToggle.querySelector('.theme-icon');
+    if (icon) {
+      icon.textContent = isDark ? '☀️' : '🌙';
+    }
   }
 }
 

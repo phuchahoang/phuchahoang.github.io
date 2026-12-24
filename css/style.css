@@ -1,0 +1,783 @@
+/* ==========================================================
+   style.css - Harry's personal website
+   Shared styles for every page
+
+   Design: "graph paper & tabs", retro green
+   - The page background is green-lined engineering graph paper
+     (thin lines, with a darker line every 5 squares).
+   - The navigation is a row of separate square tabs above the
+     content. The current page's tab is filled retro green.
+   - Each page's content sits on a sheet of paper, with a second
+     sheet peeking out behind it.
+   - Only straight lines: no rounded corners or circles anywhere.
+   - Palette: #efe8dd, #303841, #413333, plus retro greens.
+     All text lowercase (except publications), Arial everywhere.
+
+   Contents
+   1.  Color and size variables  (change colors here)
+   2.  Base styles (graph paper, font, lowercase, links)
+   3.  Header and tab navigation
+   4.  The sheet (main content area)
+   5.  Buttons
+   6.  Homepage: intro, explore cards, contact list
+   7.  Inner pages: page heading and sections
+   8.  Numbered lists  [3] [2] [1]
+   9.  Optional photos + the show/hide switch
+   10. Professor links
+   11. CV viewer and footnote
+   12. Footer
+   13. Responsive: tablets (under 900px)
+   14. Responsive: phones (under 600px)
+   15. Dark mode
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. COLOR AND SIZE VARIABLES
+   Change a value here and it updates everywhere it is used.
+   ---------------------------------------------------------- */
+:root {
+  --bg: #efe8dd;               /* main background (the graph paper) */
+  --sheet: #f6f2eb;            /* the sheet of paper the content sits on (a lighter beige) */
+  --tab-off: #e2d9ca;          /* tabs for other pages, and the sheet behind (a darker beige) */
+
+  --text: #303841;             /* main text and lines */
+  --text-alt: #413333;         /* headings, labels, and numbers */
+  --text-muted: #5e5a57;       /* secondary text (6.1:1 on the sheet) */
+
+  /* Retro greens */
+  --green: #2f6b4f;            /* deep retro green: current tab, buttons, markers (5.6:1 with the sheet color) */
+  --sage: #b5cda1;             /* sage: other tabs and the sheet behind */
+  --sage-pale: #dbe7cc;        /* pale sage: cards and highlights */
+  --olive: #4f5a2e;            /* olive: item titles (6.6:1 on the sheet) */
+
+  --line: #303841;                            /* color of every drawn line */
+  --border: 1.5px solid var(--line);          /* standard line */
+  --rule-light: 1px solid rgba(48, 56, 65, 0.22);   /* faint ruled line between list items */
+
+  --grid-minor: rgba(47, 107, 79, 0.10);      /* small graph-paper squares (green, like engineering paper) */
+  --grid-major: rgba(47, 107, 79, 0.24);      /* darker green line every 5 squares */
+  --grid-size: 20px;                          /* size of one small square */
+
+  --prof-link-color: #2f6b4f;  /* professor links: text color (change to recolor them all) */
+  --prof-link-bg: #dbe7cc;     /* professor links: highlighter color behind the text (4.9:1) */
+
+  --max-width: 1100px;         /* widest the header, sheet, and footer get */
+}
+
+
+/* ----------------------------------------------------------
+   2. BASE STYLES
+   ---------------------------------------------------------- */
+
+/* Width and height include padding and border (easier sizing) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling for links like "#contact" (skipped if the visitor prefers less motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Graph paper: four sets of straight lines drawn with CSS
+   (darker lines every 5 squares, lighter lines every square) */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;     /* Arial everywhere */
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+    calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size);
+  text-transform: lowercase;          /* all words and letters lowercase */
+}
+
+/* Headings: bold and tight */
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem;
+  color: var(--text-alt);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* Links: dark and underlined */
+a {
+  color: var(--text);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--text-alt);
+  text-decoration-thickness: 3px;
+}
+
+/* Visible outline when moving through the page with the Tab key */
+:focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 3px;
+}
+
+/* Every image shrinks to fit its container instead of overflowing */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buttons use the site font */
+button {
+  font: inherit;
+  text-transform: inherit;
+}
+
+/* "Skip to content" link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  background: var(--text);
+  color: var(--sheet);
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Larger intro paragraph */
+.lead {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.55;
+}
+
+/* Use class="keep-case" on anything that should keep its capital letters (e.g., a citation) */
+.keep-case {
+  text-transform: none;
+}
+
+
+/* ----------------------------------------------------------
+   3. HEADER AND TAB NAVIGATION
+   ---------------------------------------------------------- */
+.site-header {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin: 0 auto;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Top row: name on the left, dark mode button on the right */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Dark mode button: square outline; filled when dark mode is on */
+.theme-toggle {
+  padding: 0.45rem 0.85rem;
+  border: var(--border);
+  background: var(--sheet);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--sheet);
+}
+
+/* The row of tabs: separate square boxes above the sheet, with a gap between them and the sheet */
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each tab: a square sage box with a full outline */
+.tab-list a {
+  display: block;
+  padding: 0.55rem 1.15rem;
+  border: var(--border);
+  background: var(--sage);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover: the tab lifts off the paper and casts a straight-edged shadow */
+.tab-list a:hover {
+  color: var(--text);
+  transform: translate(-2px, -2px);
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+/* Current page: filled retro green with its own shadow */
+.tab-list a[aria-current="page"] {
+  background: var(--green);
+  color: var(--sheet);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+
+/* ----------------------------------------------------------
+   4. THE SHEET (main content area)
+   ---------------------------------------------------------- */
+.sheet {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, var(--max-width));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4.5vw, 3.5rem);
+  background: var(--sheet);
+  border: var(--border);
+  /* A second sheet peeking out behind: a sage rectangle with its own outline */
+  box-shadow:
+    8px 8px 0 -1.5px var(--sage),
+    8px 8px 0 0 var(--line);
+}
+
+/* Jumping to #contact (or any id) leaves a little room above */
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+
+/* ----------------------------------------------------------
+   5. BUTTONS (square, straight edges)
+   ---------------------------------------------------------- */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border: var(--border);
+  border-radius: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Filled retro green button */
+.btn-solid {
+  background: var(--green);
+  color: var(--sheet);
+}
+
+.btn-solid:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+/* Outline button */
+.btn-outline,
+.btn-small {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-outline:hover,
+.btn-small:hover {
+  background: var(--green);
+  color: var(--sheet);
+}
+
+/* Small button (e.g., "copy" next to your email) */
+.btn-small {
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+
+/* ----------------------------------------------------------
+   6. HOMEPAGE: INTRO, EXPLORE CARDS, CONTACT LIST
+   ---------------------------------------------------------- */
+
+/* Intro: photo on the left, text on the right */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.profile {
+  margin: 0;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;          /* same shape for any photo */
+  object-fit: cover;            /* crops instead of stretching */
+  border: var(--border);
+  background: var(--tab-off);
+}
+
+/* "fig. 1" caption, like a figure in a paper */
+.profile figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Small boxed label above a heading */
+.label {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.15rem 0.55rem;
+  border: 1.5px solid var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green);
+}
+
+.intro-text p:not(.label) {
+  max-width: 40rem;
+}
+
+/* Explore: three linked cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  border: var(--border);
+  background: var(--sage-pale);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.link-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-alt);
+}
+
+/* Straight arrow after each card title */
+.link-card-title::after {
+  content: " \2192";
+}
+
+.link-card-text {
+  color: var(--text-muted);
+}
+
+/* Hover: the card turns retro green and lifts off the page */
+.link-card:hover {
+  background: var(--green);
+  color: var(--sheet);
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.link-card:hover .link-card-title,
+.link-card:hover .link-card-text {
+  color: var(--sheet);
+}
+
+/* Contact list: label on the left, link on the right, ruled lines between */
+.contact-list {
+  margin: 0;
+}
+
+.contact-list div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: var(--rule-light);
+}
+
+.contact-list dt {
+  font-weight: 700;
+  color: var(--text-alt);
+}
+
+.contact-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;   /* long addresses wrap instead of overflowing */
+}
+
+.copy-status {
+  min-height: 1.6em;       /* keeps the space so the page doesn't jump */
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+
+/* ----------------------------------------------------------
+   7. INNER PAGES: PAGE HEADING AND SECTIONS
+   ---------------------------------------------------------- */
+.page-heading {
+  padding-bottom: 1.5rem;
+  border-bottom: var(--border);
+}
+
+.page-heading .lead {
+  max-width: 46rem;
+  margin-bottom: 0;
+}
+
+/* Sections inside the sheet */
+.sheet-section {
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+/* Section headings: a small solid square, then the title, then a line underneath */
+.sheet-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: var(--border);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+}
+
+.sheet-section h2::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--green);
+}
+
+.item-title {
+  font-weight: 700;
+  color: var(--olive);
+}
+
+
+/* ----------------------------------------------------------
+   8. NUMBERED LISTS  [3] [2] [1]
+   In the HTML: <ol class="numbered-list" reversed>.
+   script.js adds the [n] numbers (newest item at the top gets the biggest number).
+   Without JavaScript, "reversed" still shows 3. 2. 1.
+   ---------------------------------------------------------- */
+.numbered-list {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+
+/* Once script.js has added the [n] labels, hide the browser's own numbers */
+.numbered-list.is-numbered {
+  padding-left: 0;
+  list-style: none;
+}
+
+.numbered-list li {
+  position: relative;
+  padding: 0.85rem 0;
+  border-bottom: var(--rule-light);
+}
+
+/* Room on the left for the [n] label (a hanging indent, like a reference list) */
+.numbered-list.is-numbered li {
+  padding-left: 3.25rem;
+}
+
+.list-number {
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* Publications keep their normal capitalization (authors, titles, journals) */
+.publication-list li {
+  line-height: 1.7;
+  text-transform: none;
+}
+
+/* Your name in an author list, if you wrap it in <strong class="my-name"> */
+.my-name {
+  color: var(--text-alt);
+}
+
+
+/* ----------------------------------------------------------
+   9. OPTIONAL PHOTOS + THE SHOW/HIDE SWITCH
+   In research.html and talks.html, the <body> tag has data-photos="show".
+   Change it to data-photos="hide" to hide every photo on that page.
+   ---------------------------------------------------------- */
+.item-photo {
+  max-width: 520px;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.item-photo img {
+  display: block;
+  width: 100%;
+  border: var(--border);
+}
+
+.item-photo figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* The switch: hides all photos on the page */
+[data-photos="hide"] .item-photo {
+  display: none;
+}
+
+
+/* ----------------------------------------------------------
+   10. PROFESSOR LINKS
+   Use class="prof-link" on a link to a professor's website.
+   Change --prof-link-color and --prof-link-bg at the top to recolor them all.
+   ---------------------------------------------------------- */
+.prof-link {
+  padding: 0 0.2em;
+  background: var(--prof-link-bg);     /* highlighter behind the name */
+  color: var(--prof-link-color);
+  font-weight: 700;
+}
+
+.prof-link:hover {
+  background: var(--green);
+  color: var(--sheet);
+}
+
+
+/* ----------------------------------------------------------
+   11. CV VIEWER AND FOOTNOTE
+   ---------------------------------------------------------- */
+.pdf-frame {
+  border: var(--border);
+  background: #ffffff;
+}
+
+.pdf-viewer {
+  display: block;
+  width: 100%;
+  height: min(85vh, 1100px);  /* tall enough to read a page */
+}
+
+/* Message shown if the browser can't display the PDF on the page */
+.pdf-fallback {
+  margin: 0;
+  padding: 2rem;
+  background: var(--sheet);
+}
+
+/* Small "last revised" note under the CV */
+.footnote {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+
+/* ----------------------------------------------------------
+   12. FOOTER (one line on the graph paper)
+   ---------------------------------------------------------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  width: min(100% - 2.5rem, var(--max-width));
+  margin: 2.75rem auto 2rem;
+  padding-top: 1rem;
+  border-top: var(--border);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ----------------------------------------------------------
+   13. RESPONSIVE: TABLETS (under 900px)
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+
+  /* Intro: smaller photo column */
+  .intro {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   14. RESPONSIVE: PHONES (under 600px)
+   Everything stacks vertically in a single column.
+   ---------------------------------------------------------- */
+@media (max-width: 600px) {
+
+  body {
+    font-size: 1rem;
+  }
+
+  /* Tabs become a neat grid of boxes (rows of three) above the sheet */
+  .tab-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 1.25rem;
+  }
+
+  .tab-list a {
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+  }
+
+  /* Intro: photo on top, text underneath */
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile {
+    max-width: 240px;
+  }
+
+  /* Smaller offset sheet behind */
+  .sheet {
+    box-shadow:
+      5px 5px 0 -1.5px var(--sage),
+      5px 5px 0 0 var(--line);
+  }
+
+  /* Buttons stack and fill the width */
+  .button-group {
+    flex-direction: column;
+  }
+
+  .button-group .btn {
+    width: 100%;
+  }
+
+  /* Contact list: label above the link */
+  .contact-list div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  /* Smaller hanging indent for numbered lists */
+  .numbered-list.is-numbered li {
+    padding-left: 2.75rem;
+  }
+
+  .pdf-viewer {
+    height: 70vh;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   15. DARK MODE
+   script.js adds class="dark-mode" to <html> when the dark mode
+   button is pressed. These variables replace the light ones, so
+   every rule that uses var(--...) switches color by itself.
+   Same palette, flipped: slate paper with beige lines and text.
+   ---------------------------------------------------------- */
+.dark-mode {
+  color-scheme: dark;            /* dark scrollbars */
+
+  --bg: #303841;                 /* your dark slate becomes the graph paper */
+  --sheet: #38414b;              /* a slightly lighter slate sheet */
+  --tab-off: #283039;            /* a slightly darker slate for other tabs and the back sheet */
+
+  --text: #efe8dd;               /* your beige becomes the text (8.5:1 on the sheet) */
+  --text-alt: #efe8dd;
+  --text-muted: #c9c0b3;         /* 5.8:1 on the sheet */
+
+  --line: #efe8dd;
+  --border: 1.5px solid var(--line);
+  --rule-light: 1px solid rgba(239, 232, 221, 0.22);
+
+  --grid-minor: rgba(168, 198, 154, 0.08);   /* sage graph-paper lines */
+  --grid-major: rgba(168, 198, 154, 0.18);
+
+  --green: #a8c69a;              /* sage becomes the bright accent on dark (5.5:1 with the sheet) */
+  --sage: #46594b;               /* dark green for other tabs and the back sheet (6.2:1 with beige text) */
+  --sage-pale: #3f4c45;          /* dark green-gray cards */
+  --olive: #c9dbb8;              /* light olive item titles */
+
+  --prof-link-color: #efe8dd;
+  --prof-link-bg: #46594b;       /* 6.2:1 with the beige text */
+}
